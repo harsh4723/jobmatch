@@ -1,0 +1,111 @@
+{
+	"info": {
+		"_postman_id": "13255a82-48d7-4fb3-b2fc-bc940ce610ba",
+		"name": "jobmatch",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "8198121"
+	},
+	"item": [
+		{
+			"name": "post job",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Data Science 2\",\n  \"description\": \"data science 2 \",\n  \"location\": \"India\",\n  \"skills\": [\"Python\"],\n  \"min_salary\": 80000,\n  \"max_salary\": 120000\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/jobs",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"jobs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "jobid",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/jobs/4ee32851-55e9-453e-97c1-5422c0ae55d3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"jobs",
+						"4ee32851-55e9-453e-97c1-5422c0ae55d3"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "jobs filter",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/jobs?min_salary=110000",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"jobs"
+					],
+					"query": [
+						{
+							"key": "min_salary",
+							"value": "110000"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "match",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"skills\": [\n        \"Python\"\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/match",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"match"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
